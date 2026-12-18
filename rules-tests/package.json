@@ -1,0 +1,16 @@
+{
+  "name": "pulse-rules-tests",
+  "private": true,
+  "description": "Firestore and Storage Security Rules tests for Pulse (run against local Firebase Emulators)",
+  "scripts": {
+    "test": "firebase emulators:exec --project demo-pulse --only firestore,storage \"node rules.test.js\"",
+    "test:functions": "firebase emulators:exec --project demo-pulse --only auth,firestore,functions \"node functions.test.js\""
+  },
+  "dependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.26.0"
+  }
+}

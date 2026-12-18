@@ -1,0 +1,80 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*')
+        && !request.resource.contentType.matches('image/svg.*');
+    }
+
+    function isVideo() {
+      return request.resource.contentType.matches('video/.*')
+        && !request.resource.contentType.matches('video/mp2t')
+        && !request.resource.contentType.matches('video/x-msvideo');
+    }
+
+    function userPath(userId) {
+      return /databases/(default)/documents/users/$(userId);
+    }
+
+    function followPath(userId) {
+      return /databases/(default)/documents/follows/$(request.auth.uid + "_" + userId);
+    }
+
+    // Post/story media follows the author's current privacy setting. Missing
+    // author docs fail closed; accepted followers and the owner can read.
+    function canReadUserMedia(userId) {
+      return signedIn()
+        && firestore.exists(userPath(userId))
+        && (
+          request.auth.uid == userId
+          || firestore.get(userPath(userId)).data.privateAccount != true
+          || (
+            firestore.exists(followPath(userId))
+            && firestore.get(followPath(userId)).data.status == 'accepted'
+          )
+        );
+    }
+
+    // Profile photos are signed-in profile media (profiles are readable to
+    // signed-in users for search and activity).
+    match /avatars/{userId}/{fileName} {
+      allow read: if canReadUserMedia(userId);
+      allow create, update: if isOwner(userId)
+        && isImage()
+        && request.resource.size <= 15 * 1024 * 1024;
+      allow delete: if isOwner(userId);
+    }
+
+    // Post media: images up to 15 MB, videos up to 100 MB.
+    match /posts/{userId}/{fileName} {
+      allow read: if canReadUserMedia(userId);
+      allow create, update: if isOwner(userId)
+        && ((isImage() && request.resource.size <= 15 * 1024 * 1024)
+          || (isVideo() && request.resource.size <= 100 * 1024 * 1024));
+      allow delete: if isOwner(userId);
+    }
+
+    // Story media: images up to 15 MB, videos up to 60 MB.
+    match /stories/{userId}/{fileName} {
+      allow read: if canReadUserMedia(userId);
+      allow create, update: if isOwner(userId)
+        && ((isImage() && request.resource.size <= 15 * 1024 * 1024)
+          || (isVideo() && request.resource.size <= 60 * 1024 * 1024));
+      allow delete: if isOwner(userId);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

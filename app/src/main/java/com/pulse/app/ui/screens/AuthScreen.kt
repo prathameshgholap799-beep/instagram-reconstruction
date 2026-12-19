@@ -1,4 +1,4 @@
-package com.pulse.app.ui.screens
+﻿package com.pulse.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -194,7 +194,7 @@ fun AuthScreen(
                             label = { Text("Username") },
                             placeholder = { Text("your.name") },
                             leadingIcon = { Icon(Icons.Outlined.AlternateEmail, contentDescription = null) },
-                            supportingText = { Text("3–24 lowercase letters, numbers, dots or underscores.") },
+                            supportingText = { Text("3â€“24 lowercase letters, numbers, dots or underscores.") },
                             singleLine = true,
                             enabled = !authBusy,
                             shape = RoundedCornerShape(14.dp),
@@ -281,8 +281,8 @@ fun AuthScreen(
                         }
                         Text(
                             text = when {
-                                authBusy && isSignUp -> "Creating account…"
-                                authBusy -> "Logging in…"
+                                authBusy && isSignUp -> "Creating accountâ€¦"
+                                authBusy -> "Logging inâ€¦"
                                 isSignUp -> "Create account"
                                 else -> "Log in"
                             },
@@ -291,7 +291,7 @@ fun AuthScreen(
                     }
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        text = "Accounts and posts are backed by Firebase Authentication and Cloud Firestore.",
+                        text = "Accounts and posts are backed by Supabase Auth and PostgreSQL.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -302,7 +302,7 @@ fun AuthScreen(
 
             Spacer(Modifier.height(22.dp))
             Text(
-                text = "Pulse · Share the moment. Keep the people.",
+                text = "Pulse Â· Share the moment. Keep the people.",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

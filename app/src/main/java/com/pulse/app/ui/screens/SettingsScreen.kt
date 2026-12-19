@@ -1,4 +1,4 @@
-package com.pulse.app.ui.screens
+﻿package com.pulse.app.ui.screens
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -115,7 +115,7 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.titleSmall,
                         )
                         Text(
-                            text = "@${currentUser.username} · Edit profile",
+                            text = "@${currentUser.username} Â· Edit profile",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -215,7 +215,7 @@ fun SettingsScreen(
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = "Accounts, posts, media, messages, and notifications are stored in your Firebase project using Authentication, Cloud Firestore, Cloud Storage, and Cloud Messaging.",
+                        text = "Accounts, posts, media, messages, and notifications are stored in your Supabase project using Auth, PostgreSQL, Storage, and Realtime.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -472,7 +472,7 @@ fun EditProfileScreen(
                         text = if (username.isNotBlank() && usernameError != null) {
                             usernameError
                         } else {
-                            "3–24 lowercase letters, numbers, dots, or underscores."
+                            "3â€“24 lowercase letters, numbers, dots, or underscores."
                         },
                     )
                 },
@@ -544,7 +544,7 @@ fun EditProfileScreen(
                     .height(52.dp),
                 shape = RoundedCornerShape(16.dp),
             ) {
-                Text(if (busy) "Saving…" else "Save changes", fontWeight = FontWeight.Bold)
+                Text(if (busy) "Savingâ€¦" else "Save changes", fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(24.dp))
         }

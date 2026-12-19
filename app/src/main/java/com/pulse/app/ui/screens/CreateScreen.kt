@@ -1,4 +1,4 @@
-package com.pulse.app.ui.screens
+﻿package com.pulse.app.ui.screens
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -282,7 +282,7 @@ fun CreateScreen(
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !busy,
                 label = { Text("Caption") },
-                placeholder = { Text("Write something about this moment…") },
+                placeholder = { Text("Write something about this momentâ€¦") },
                 leadingIcon = { Icon(Icons.Outlined.Notes, contentDescription = null) },
                 minLines = 3,
                 maxLines = 6,
@@ -364,14 +364,14 @@ fun CreateScreen(
                 contentPadding = PaddingValues(horizontal = 24.dp),
             ) {
                 Text(
-                    text = if (busy) "Sharing…" else "Share post",
+                    text = if (busy) "Sharingâ€¦" else "Share post",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                 )
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "Your media uploads to Firebase Storage and the post is saved to Cloud Firestore.",
+                text = "Your media uploads to Supabase Storage and the post is saved to PostgreSQL.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

@@ -1,4 +1,4 @@
-package com.pulse.app
+﻿package com.pulse.app
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -11,7 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.pulse.app.data.FirebaseSocialRepository
+import com.pulse.app.data.SupabaseSocialRepository
 import com.pulse.app.ui.PulseApp
 
 class MainActivity : ComponentActivity() {
@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
         object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return PulseViewModel(FirebaseSocialRepository(applicationContext)) as T
+                return PulseViewModel(SupabaseSocialRepository(applicationContext)) as T
             }
         }
     }

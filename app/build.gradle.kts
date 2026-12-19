@@ -1,7 +1,8 @@
-plugins {
+﻿plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
-    id("com.google.gms.google-services")
+    id("org.jetbrains.kotlin.plugin.serialization")
+
 }
 
 android {
@@ -14,6 +15,12 @@ android {
         targetSdk = 37
         versionCode = 2
         versionName = "2.0.0"
+    }
+        buildFeatures {
+            compose = true
+            buildConfig = true
+
+
     }
 
     buildTypes {
@@ -42,9 +49,18 @@ android {
     }
 }
 
+android { defaultConfig {
+    buildConfigField("String", "SUPABASE_URL", "\"https://YOUR_PROJECT_REF.supabase.co\"")
+    buildConfigField("String", "SUPABASE_ANON_KEY", "\"YOUR_PUBLISHABLE_OR_ANON_KEY\"")
+}
+ }
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+
+    kotlin{
+        ("plugin.serialization")
     }
 }
 
@@ -65,14 +81,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
 
-    // Firebase backend (Auth, Firestore, Storage, Cloud Messaging)
-    val firebaseBom = platform("com.google.firebase:firebase-bom:34.5.0")
-    implementation(firebaseBom)
-    implementation("com.google.firebase:firebase-auth")
-    implementation("com.google.firebase:firebase-firestore")
-    implementation("com.google.firebase:firebase-storage")
-    implementation("com.google.firebase:firebase-messaging")
-    implementation("com.google.firebase:firebase-functions")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0")
 
     // Remote image/video thumbnail loading
@@ -88,4 +96,13 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
+
+    implementation(platform("io.github.jan-tennert.supabase:bom:3.0.0"))
+    implementation("io.github.jan-tennert.supabase:auth-kt")
+    implementation("io.github.jan-tennert.supabase:postgrest-kt")
+    implementation("io.github.jan-tennert.supabase:storage-kt")
+    implementation("io.github.jan-tennert.supabase:realtime-kt")
+    implementation("io.ktor:ktor-client-okhttp:3.0.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+
 }
